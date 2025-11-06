@@ -14,11 +14,11 @@ var (
 	BuildTimestamp = "unknown"
 )
 
-// versionInfo holds kindenv's version information
+// versionInfo holds testenv-kind's version information
 var versionInfo *version.Info
 
 func init() {
-	versionInfo = version.New("kindenv")
+	versionInfo = version.New("testenv-kind")
 	versionInfo.Version = Version
 	versionInfo.CommitSHA = CommitSHA
 	versionInfo.BuildTimestamp = BuildTimestamp
@@ -57,10 +57,18 @@ func usage() error {
 // ----------------------------------------------------- MAIN ------------------------------------------------------- //
 
 func main() {
-	// Check for version flag first
+	// Check for version and MCP flags first
 	if len(os.Args) > 1 {
 		arg := os.Args[1]
-		if arg == "version" || arg == "--version" || arg == "-v" {
+		switch arg {
+		case "--mcp":
+			// Run in MCP server mode
+			if err := runMCPServer(); err != nil {
+				_, _ = fmt.Fprintf(os.Stderr, "MCP server error: %v\n", err)
+				os.Exit(1)
+			}
+			return
+		case "version", "--version", "-v":
 			versionInfo.Print()
 			return
 		}

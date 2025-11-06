@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"os/exec"
 
@@ -22,7 +23,7 @@ import (
 )
 
 const (
-	Name = "local-container-registry"
+	Name = "testenv-lcr"
 )
 
 // Version information (set via ldflags during build)
@@ -32,7 +33,7 @@ var (
 	BuildTimestamp = "unknown"
 )
 
-// versionInfo holds local-container-registry's version information
+// versionInfo holds testenv-lcr's version information
 var versionInfo *version.Info
 
 func init() {
@@ -71,6 +72,14 @@ func main() {
 	// Command parsing
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
+		case "--mcp":
+			// Run in MCP server mode
+			if err := runMCPServer(); err != nil {
+				log.Printf("MCP server error: %v", err)
+				os.Exit(1)
+			}
+			return
+
 		case "version", "--version", "-v":
 			versionInfo.Print()
 			return
