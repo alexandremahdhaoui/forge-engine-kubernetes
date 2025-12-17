@@ -20,27 +20,12 @@ import (
 	"log"
 	"path/filepath"
 
-	"github.com/alexandremahdhaoui/forge/pkg/enginedocs"
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
 	"github.com/alexandremahdhaoui/forge/pkg/forge"
 )
 
-// runMCPServer starts the testenv-kind MCP server with stdio transport.
-func runMCPServer() error {
-	server, err := SetupMCPServer(Name, Version, createKindCluster, deleteKindCluster)
-	if err != nil {
-		return err
-	}
-
-	if err := enginedocs.RegisterDocsTools(server, *docsConfig); err != nil {
-		return err
-	}
-
-	return server.RunDefault()
-}
-
-// createKindCluster implements the CreateFunc for creating kind clusters.
-func createKindCluster(ctx context.Context, input engineframework.CreateInput, spec *Spec) (*engineframework.TestEnvArtifact, error) {
+// Create implements the CreateFunc for creating kind clusters.
+func Create(ctx context.Context, input engineframework.CreateInput, spec *Spec) (*engineframework.TestEnvArtifact, error) {
 	log.Printf("Creating kind cluster: testID=%s, stage=%s", input.TestID, input.Stage)
 
 	// RootDir is available via input.RootDir for resolving relative paths
@@ -101,8 +86,8 @@ func createKindCluster(ctx context.Context, input engineframework.CreateInput, s
 	}, nil
 }
 
-// deleteKindCluster implements the DeleteFunc for deleting kind clusters.
-func deleteKindCluster(ctx context.Context, input engineframework.DeleteInput, _ *Spec) error {
+// Delete implements the DeleteFunc for deleting kind clusters.
+func Delete(ctx context.Context, input engineframework.DeleteInput, _ *Spec) error {
 	log.Printf("Deleting kind cluster: testID=%s", input.TestID)
 
 	// Read forge.yaml configuration

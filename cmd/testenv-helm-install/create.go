@@ -27,7 +27,6 @@ import (
 	"time"
 
 	"github.com/Masterminds/semver/v3"
-	"github.com/alexandremahdhaoui/forge/pkg/enginedocs"
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
 	"gopkg.in/yaml.v3"
 )
@@ -224,20 +223,6 @@ type ValueReference struct {
 	Optional bool `json:"optional,omitempty" yaml:"optional,omitempty"`
 }
 
-// runMCPServer starts the testenv-helm-install MCP server with stdio transport.
-func runMCPServer() error {
-	server, err := SetupMCPServer(Name, Version, installHelmCharts, uninstallHelmCharts)
-	if err != nil {
-		return err
-	}
-
-	if err := enginedocs.RegisterDocsTools(server, *docsConfig); err != nil {
-		return err
-	}
-
-	return server.RunDefault()
-}
-
 // resolveChartPath resolves a chart path relative to RootDir if applicable.
 // Returns the resolved absolute path, or the original path if no resolution is needed.
 // Returns an error if the resolved path does not exist.
@@ -263,9 +248,9 @@ func resolveChartPath(chart ChartSpec, rootDir string) (string, error) {
 	return resolvedPath, nil
 }
 
-// installHelmCharts implements the CreateFunc for installing Helm charts.
+// Create implements the CreateFunc for installing Helm charts.
 // The spec parameter is available but charts are parsed from input.Spec via parseChartsFromSpec.
-func installHelmCharts(ctx context.Context, input engineframework.CreateInput, _ *Spec) (*engineframework.TestEnvArtifact, error) {
+func Create(ctx context.Context, input engineframework.CreateInput, _ *Spec) (*engineframework.TestEnvArtifact, error) {
 	log.Printf("Installing Helm charts: testID=%s, stage=%s", input.TestID, input.Stage)
 
 	// Parse charts from spec
@@ -396,8 +381,8 @@ func installHelmCharts(ctx context.Context, input engineframework.CreateInput, _
 	}, nil
 }
 
-// uninstallHelmCharts implements the DeleteFunc for uninstalling Helm charts.
-func uninstallHelmCharts(ctx context.Context, input engineframework.DeleteInput, _ *Spec) error {
+// Delete implements the DeleteFunc for uninstalling Helm charts.
+func Delete(ctx context.Context, input engineframework.DeleteInput, _ *Spec) error {
 	log.Printf("Uninstalling Helm charts: testID=%s", input.TestID)
 
 	// Extract chart count from metadata
