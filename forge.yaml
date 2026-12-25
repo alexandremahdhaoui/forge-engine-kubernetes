@@ -17,13 +17,6 @@ name: forge-engine-kubernetes
 artifactStorePath: .forge/artifact-store.yaml
 
 engines:
-  - alias: testenv-kind
-    engine: ./cmd/testenv-kind
-  - alias: testenv-lcr
-    engine: ./cmd/testenv-lcr
-  - alias: testenv-helm-install
-    engine: ./cmd/testenv-helm-install
-
   - alias: setup-cluster
     type: testenv
     testenv:
