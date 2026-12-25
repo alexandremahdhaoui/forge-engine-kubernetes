@@ -182,8 +182,11 @@ test:
         - DEMO_TOKEN_LINE=demo-token
 
   - name: generated
-    runner: forge://github.com/alexandremahdhaoui/forge-dev-codegen/cmd/generated-drift
-    spec: {}
+    runner: forge://generic-test-runner
+    spec:
+      command: sh
+      args:
+        - hack/generated-check.sh
 
   - name: cluster
     runner: forge://go-test
