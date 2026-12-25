@@ -5,17 +5,24 @@ processes and exports their addresses. A test stage then talks to a
 running stack through plain environment variables.
 
 ```yaml
-test:
-  - name: integration
-    runner: forge://generic-test-runner
+engines:
+  - alias: hello-stack
+    type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-dev-codegen/cmd/testenv-stack
+      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-stack
         spec:
           services:
             - name: hello
               binary: ./build/bin/hello
               addrEnv: HELLO_ADDR
               readyTimeoutSeconds: 30
+
+test:
+  - name: integration
+    runner: forge://generic-test-runner
+    testenv: alias://hello-stack
+    spec:
+      command: ./build/bin/check-hello
 ```
 
 Each service starts with the accumulated testenv env, then its own
@@ -69,7 +76,11 @@ captures one value out of its stdout and exports it.
 ```yaml
 after:
   - command: seed
-    args: [store, create, --api-url, "http://127.0.0.1:@port.http@"]
+    args:
+      - store
+      - create
+      - --api-url
+      - "http://127.0.0.1:@port.http@"
     export: STORE_ID
     jsonPath: store.id
 ```

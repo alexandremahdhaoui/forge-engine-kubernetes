@@ -27,7 +27,7 @@ import (
 
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
 
-	"github.com/alexandremahdhaoui/forge-dev-codegen/internal/testenvstack"
+	"github.com/alexandremahdhaoui/forge-testenv/internal/testenvstack"
 )
 
 const pidsPathKey = "testenv-stack.pidsPath"

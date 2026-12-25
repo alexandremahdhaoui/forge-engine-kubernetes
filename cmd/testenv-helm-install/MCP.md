@@ -575,13 +575,13 @@ engines:
   - alias: k8s-with-helm
     type: testenv
     testenv:
-      - engine: "forge://testenv-kind"
-      - engine: "forge://testenv-lcr"
+      - engine: "forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind"
+      - engine: "forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr"
         spec:
           enabled: true
           images:
             - name: local://my-app:latest
-      - engine: "forge://testenv-helm-install"
+      - engine: "forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-helm-install"
         spec:
           charts:
             - name: cert-manager-release
@@ -623,6 +623,6 @@ engines:
 - [ChartSpec Reference](../../docs/testenv-helm-install-chartspec.md) - Complete field documentation
 - [Migration Guide](../../docs/testenv-helm-install-migration.md) - Upgrade from old format
 - [Testing Guide](../../docs/testenv-helm-install-testing.md) - Test infrastructure setup
-- [testenv MCP Server](../testenv/MCP.md)
+- [testenv MCP Server](https://github.com/alexandremahdhaoui/forge/blob/main/cmd/testenv/MCP.md)
 - [testenv-kind MCP Server](../testenv-kind/MCP.md)
 - [testenv-lcr MCP Server](../testenv-lcr/MCP.md)

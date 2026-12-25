@@ -1,3 +1,5 @@
+//go:build unit
+
 // Copyright 2024 Alexandre Mahdhaoui
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -25,7 +27,7 @@ import (
 
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
 
-	"github.com/alexandremahdhaoui/forge-dev-codegen/internal/testenvstack"
+	"github.com/alexandremahdhaoui/forge-testenv/internal/testenvstack"
 )
 
 const fakeService = `#!/bin/sh

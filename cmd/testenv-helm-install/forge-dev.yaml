@@ -12,7 +12,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# forge-dev configuration for testenv-helm-install
 name: testenv-helm-install
 kind: testenv-subengine
 version: 0.15.0
@@ -22,3 +21,4 @@ openapi:
 
 generate:
   packageName: main
+  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-testenv/refs/heads/main

@@ -55,7 +55,7 @@ testenv-helm-install requires a Kubernetes cluster for testing. Use testenv-kind
 #### Build testenv-kind
 
 ```bash
-cd /path/to/forge
+cd /path/to/forge-testenv
 go build -o ./build/bin/testenv-kind ./cmd/testenv-kind
 ```
 
@@ -111,15 +111,19 @@ testenv-lcr provides a fully integrated, TLS-enabled registry inside the Kind cl
 # Build testenv-lcr
 go build -o ./build/bin/testenv-lcr ./cmd/testenv-lcr
 
-# testenv-lcr is automatically invoked when using forge test orchestration
-# if configured in forge.yaml:
-#
-# test:
-#   - name: integration
-#     testenv: forge://testenv
-#     subengines:
-#       - forge://testenv-kind
-#       - forge://testenv-lcr  # Adds OCI registry support
+```
+
+forge starts testenv-lcr by itself when an alias of forge.yaml names the engine:
+
+```yaml
+engines:
+  - alias: setup-cluster
+    type: testenv
+    testenv:
+      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+        spec:
+          enabled: true
 ```
 
 testenv-lcr provides:
@@ -130,7 +134,7 @@ testenv-lcr provides:
 - CA certificate exported to tmpDir
 - Credentials exported to tmpDir
 
-See [testenv-architecture.md](./architecture/testenv-architecture.md) for more details.
+See [testenv-architecture.md](https://github.com/alexandremahdhaoui/forge/blob/main/docs/architecture/testenv-architecture.md) for more details.
 
 #### Option B: Standalone Docker Registry
 
