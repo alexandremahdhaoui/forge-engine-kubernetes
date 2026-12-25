@@ -55,7 +55,7 @@ testenv-helm-install requires a Kubernetes cluster for testing. Use testenv-kind
 #### Build testenv-kind
 
 ```bash
-cd /path/to/forge-testenv
+cd /path/to/forge-engine-kubernetes
 go build -o ./build/bin/testenv-kind ./cmd/testenv-kind
 ```
 
@@ -120,8 +120,8 @@ engines:
   - alias: setup-cluster
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
         spec:
           enabled: true
 ```

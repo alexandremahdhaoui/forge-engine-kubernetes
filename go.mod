@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module github.com/alexandremahdhaoui/forge-testenv
+module github.com/alexandremahdhaoui/forge-engine-kubernetes
 
 go 1.26.5
 

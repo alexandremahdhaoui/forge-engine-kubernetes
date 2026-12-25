@@ -132,8 +132,8 @@ engines:
   - alias: setup-integration
     type: testenv
     testenv:
-      - engine: "forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind"
-      - engine: "forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr"
+      - engine: "forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind"
+      - engine: "forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr"
         spec:
           enabled: true                       # Required: enable/disable the registry
           namespace: testenv-lcr              # Optional: defaults to "testenv-lcr"
@@ -162,7 +162,7 @@ engines:
   - alias: my-testenv
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
         spec:
           enabled: true
           namespace: custom-namespace  # Override default
@@ -218,7 +218,7 @@ engines:
   - alias: testenv-integration
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
         spec:
           images:
             - name: local://myapp:latest
@@ -262,12 +262,12 @@ engines:
   - alias: setup-integration
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
         spec:
           enabled: true
           namespace: testenv-lcr
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-helm-install
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-helm-install
         spec:
           charts:
             - name: my-app

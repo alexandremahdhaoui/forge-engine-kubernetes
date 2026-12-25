@@ -21,4 +21,4 @@ openapi:
 
 generate:
   packageName: main
-  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-testenv/refs/heads/main
+  docsBaseURL: https://raw.githubusercontent.com/alexandremahdhaoui/forge-engine-kubernetes/refs/heads/main

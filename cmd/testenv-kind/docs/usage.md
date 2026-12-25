@@ -17,7 +17,7 @@ engines:
   - alias: k8s-testenv
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind
 
 test:
   - name: integration

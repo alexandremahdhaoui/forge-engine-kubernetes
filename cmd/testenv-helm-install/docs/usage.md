@@ -17,8 +17,8 @@ engines:
   - alias: with-charts
     type: testenv
     testenv:
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-kind
-      - engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-helm-install
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-kind
+      - engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-helm-install
         spec:
           charts:
             - name: cert-manager
@@ -73,10 +73,10 @@ charts:
 Reference testenv-lcr's registry via template expansion:
 
 ```yaml
-- engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-lcr
+- engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-lcr
   spec:
     enabled: true
-- engine: forge://github.com/alexandremahdhaoui/forge-testenv/cmd/testenv-helm-install
+- engine: forge://github.com/alexandremahdhaoui/forge-engine-kubernetes/cmd/testenv-helm-install
   spec:
     charts:
       - name: my-app
