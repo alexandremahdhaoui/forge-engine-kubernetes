@@ -309,6 +309,46 @@ func TestStopKillsTheGrandchildrenOfAServiceTooBecauseTheyShareItsGroup(t *testi
 	}
 }
 
+func TestStopKillsEveryProcessOfTheGroupThatIgnoresTheRequest(t *testing.T) {
+	tmpDir := t.TempDir()
+	childPidPath := filepath.Join(tmpDir, "child.pid")
+	binary := writeBinary(t, "#!/bin/sh\ntrap '' TERM\nsleep 60 &\necho $! > "+childPidPath+"\necho \"LISTENING 1\"\nwait\n")
+
+	started, err := Start(context.Background(), tmpDir, nil, Service{Name: "stubborn", Binary: binary, AddrEnv: "STUBBORN_ADDR", Ready: Ready{Kind: ReadyStdout}, ReadyTimeout: 5 * time.Second})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	raw, err := os.ReadFile(childPidPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	child, err := ParsePids(string(raw))
+	if err != nil || len(child) != 1 || !process.Runs(child[0]) {
+		t.Fatalf("child: %v %v", child, err)
+	}
+
+	t.Cleanup(func() { _ = syscall.Kill(child[0], syscall.SIGKILL) })
+
+	const grace = 300 * time.Millisecond
+
+	asked := time.Now()
+	Stop([]int{started.PID}, grace)
+
+	if took := time.Since(asked); took < grace {
+		t.Errorf("Stop took %s, so the request ended the service and the test proves nothing", took)
+	}
+
+	for deadline := time.Now().Add(2 * time.Second); process.Runs(-started.PID) && time.Now().Before(deadline); {
+		time.Sleep(pollInterval)
+	}
+
+	if process.Runs(-started.PID) || process.Runs(child[0]) {
+		t.Error("a process of the group still runs after Stop")
+	}
+}
+
 func TestStopDoesNotWaitForAZombie(t *testing.T) {
 	service := exec.Command("sleep", "300")
 	service.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
