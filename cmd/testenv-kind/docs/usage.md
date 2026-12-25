@@ -43,6 +43,8 @@ Example: `forge-test-integration-20250106-abc123`
 
 This ensures unique clusters per test environment and easy identification of test clusters.
 
+A cluster name longer than 50 characters loses its first characters. kind names the node `{clusterName}-control-plane`, and Linux allows 64 characters for the name of a host. The end of the name holds the unique part, so two clusters never share a name.
+
 ## What are the requirements?
 
 - Kind CLI installed and in PATH

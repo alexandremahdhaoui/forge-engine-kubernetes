@@ -104,7 +104,7 @@ after it. There is no top-level `kindenv` key.
 ## Implementation Details
 
 - Uses `kind create cluster` command
-- Cluster name format: `{projectName}-{testID}`
+- Cluster name format: `{projectName}-{testID}`. A name longer than 50 characters loses its first characters, because Linux allows 64 characters for the host name `{clusterName}-control-plane`
 - Kubeconfig written to tmpDir for isolation
 - Each test environment gets its own cluster
 
