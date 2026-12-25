@@ -19,10 +19,14 @@ package testenvstack
 import (
 	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
+
+	"github.com/alexandremahdhaoui/forge/pkg/process"
 )
 
 const fakeService = `#!/bin/sh
@@ -188,7 +192,7 @@ func TestStartReturnsThePortFromTheListeningLineAndStopEndsTheProcess(t *testing
 		t.Errorf("log: %s", log)
 	}
 
-	if !Alive(started.PID) {
+	if !process.Runs(started.PID) {
 		t.Fatal("the service must outlive Start")
 	}
 
@@ -205,11 +209,11 @@ func TestStartReturnsThePortFromTheListeningLineAndStopEndsTheProcess(t *testing
 	Stop(pids, 2*time.Second)
 
 	deadline := time.Now().Add(2 * time.Second)
-	for Alive(started.PID) && time.Now().Before(deadline) {
+	for process.Runs(started.PID) && time.Now().Before(deadline) {
 		time.Sleep(pollInterval)
 	}
 
-	if Alive(started.PID) {
+	if process.Runs(started.PID) {
 		t.Error("the service must be gone after Stop")
 	}
 }
@@ -289,19 +293,39 @@ func TestStopKillsTheGrandchildrenOfAServiceTooBecauseTheyShareItsGroup(t *testi
 	}
 
 	child, err := ParsePids(string(raw))
-	if err != nil || len(child) != 1 || !Alive(child[0]) {
+	if err != nil || len(child) != 1 || !process.Runs(child[0]) {
 		t.Fatalf("child: %v %v", child, err)
 	}
 
 	Stop([]int{started.PID}, 2*time.Second)
 
 	deadline := time.Now().Add(2 * time.Second)
-	for (Alive(started.PID) || Alive(child[0])) && time.Now().Before(deadline) {
+	for (process.Runs(started.PID) || process.Runs(child[0])) && time.Now().Before(deadline) {
 		time.Sleep(pollInterval)
 	}
 
-	if Alive(child[0]) {
+	if process.Runs(child[0]) {
 		t.Error("the grandchild must be gone after Stop")
+	}
+}
+
+func TestStopDoesNotWaitForAZombie(t *testing.T) {
+	service := exec.Command("sleep", "300")
+	service.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+
+	if err := service.Start(); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Cleanup(func() { _ = service.Wait() })
+
+	const grace = 5 * time.Second
+
+	asked := time.Now()
+	Stop([]int{service.Process.Pid}, grace)
+
+	if took := time.Since(asked); took >= grace {
+		t.Errorf("Stop took %s for a process that had ended", took)
 	}
 }
 

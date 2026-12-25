@@ -22,8 +22,9 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-	"syscall"
 	"testing"
+
+	"github.com/alexandremahdhaoui/forge/pkg/process"
 )
 
 func fakeCommand(t *testing.T, name, script string) string {
@@ -70,7 +71,7 @@ exec sleep 60
 		t.Fatalf("parsing pid: %v", err)
 	}
 
-	if err := syscall.Kill(pid, 0); err == nil {
+	if process.Runs(pid) {
 		t.Errorf("kubectl still runs as process %d after stop", pid)
 	}
 }

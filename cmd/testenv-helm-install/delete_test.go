@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -35,6 +36,15 @@ func TestDeleteSucceedsWhenNoChartWasEverInstalled(t *testing.T) {
 }
 
 func TestDeleteLeavesTheChartsToTheirClusterWhenTheKubeconfigIsGone(t *testing.T) {
+	programs := t.TempDir()
+	started := filepath.Join(programs, "started")
+
+	if err := os.WriteFile(filepath.Join(programs, "helm"), []byte("#!/bin/sh\ntouch "+started+"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	t.Setenv("PATH", programs+string(os.PathListSeparator)+os.Getenv("PATH"))
+
 	err := Delete(context.Background(), engineframework.DeleteInput{
 		TestID: "test-integration-00000000-deadbeef",
 		Metadata: map[string]string{
@@ -45,5 +55,9 @@ func TestDeleteLeavesTheChartsToTheirClusterWhenTheKubeconfigIsGone(t *testing.T
 	}, &Spec{})
 	if err != nil {
 		t.Fatalf("expected delete to succeed, because the charts end with the cluster of testenv-kind, got %v", err)
+	}
+
+	if _, err := os.Stat(started); !os.IsNotExist(err) {
+		t.Error("helm started without a kubeconfig, so it can reach the cluster of the user")
 	}
 }

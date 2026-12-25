@@ -15,13 +15,15 @@
 package testenvstack
 
 import (
-	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/alexandremahdhaoui/forge/pkg/process"
 )
 
 const PidsFileName = "stack.pids"
@@ -71,36 +73,18 @@ func ParsePids(content string) ([]int, error) {
 	return pids, nil
 }
 
-func Alive(pid int) bool {
-	err := syscall.Kill(pid, 0)
-
-	return err == nil || errors.Is(err, syscall.EPERM)
-}
-
 func Stop(pids []int, grace time.Duration) {
 	for _, pid := range pids {
 		_ = syscall.Kill(-pid, syscall.SIGTERM)
 	}
 
-	deadline := time.Now().Add(grace)
+	groupRuns := func(pid int) bool { return process.Runs(-pid) }
 
-	for time.Now().Before(deadline) && anyAlive(pids) {
+	for deadline := time.Now().Add(grace); time.Now().Before(deadline) && slices.ContainsFunc(pids, groupRuns); {
 		time.Sleep(pollInterval)
 	}
 
 	for _, pid := range pids {
-		if Alive(pid) {
-			_ = syscall.Kill(-pid, syscall.SIGKILL)
-		}
+		_ = syscall.Kill(-pid, syscall.SIGKILL)
 	}
-}
-
-func anyAlive(pids []int) bool {
-	for _, pid := range pids {
-		if Alive(pid) {
-			return true
-		}
-	}
-
-	return false
 }

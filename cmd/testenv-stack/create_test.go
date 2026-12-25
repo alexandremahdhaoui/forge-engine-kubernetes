@@ -26,6 +26,7 @@ import (
 	"time"
 
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
+	"github.com/alexandremahdhaoui/forge/pkg/process"
 
 	"github.com/alexandremahdhaoui/forge-testenv/internal/testenvstack"
 )
@@ -147,7 +148,7 @@ func TestCreateStartsEveryServiceExportsItsAddressAndDeleteStopsIt(t *testing.T)
 		t.Errorf("log: %s", log)
 	}
 
-	if !testenvstack.Alive(pid) {
+	if !process.Runs(pid) {
 		t.Fatal("the service must outlive Create")
 	}
 
@@ -156,11 +157,11 @@ func TestCreateStartsEveryServiceExportsItsAddressAndDeleteStopsIt(t *testing.T)
 	}
 
 	deadline := time.Now().Add(2 * time.Second)
-	for testenvstack.Alive(pid) && time.Now().Before(deadline) {
+	for process.Runs(pid) && time.Now().Before(deadline) {
 		time.Sleep(20 * time.Millisecond)
 	}
 
-	if testenvstack.Alive(pid) {
+	if process.Runs(pid) {
 		t.Error("the service must be gone after Delete")
 	}
 }
