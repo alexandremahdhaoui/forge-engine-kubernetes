@@ -40,8 +40,8 @@ containerdConfigPatches:
 	deleteAttempts          = 3
 	pauseBetweenDeleteTries = time.Second
 
-	longestHostName = 64
-	endOfANodeName  = "-control-plane"
+	longestLabelValue = 63
+	endOfANodeName    = "-control-plane"
 )
 
 type Envs struct {
@@ -56,7 +56,7 @@ type cluster struct {
 
 func clusterName(project, testID string) string {
 	name := project + "-" + testID
-	tooLong := max(0, len(name)+len(endOfANodeName)-longestHostName)
+	tooLong := max(0, len(name)+len(endOfANodeName)-longestLabelValue)
 
 	return strings.TrimLeft(name[tooLong:], "-.")
 }

@@ -43,7 +43,7 @@ Example: `forge-test-integration-20250106-abc123`
 
 This ensures unique clusters per test environment and easy identification of test clusters.
 
-A cluster name longer than 50 characters loses its first characters. kind names the node `{clusterName}-control-plane`, and Linux allows 64 characters for the name of a host. The end of the name holds the unique part, so two clusters never share a name.
+A cluster name longer than 49 characters loses its first characters. kind names the node `{clusterName}-control-plane`, Kubernetes writes the name of the node into the label `kubernetes.io/hostname`, and a label holds at most 63 characters. The end of the name holds the unique part, so two clusters never share a name.
 
 ## What are the requirements?
 

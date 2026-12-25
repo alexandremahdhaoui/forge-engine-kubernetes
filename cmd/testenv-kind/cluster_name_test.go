@@ -23,14 +23,14 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestTheNameOfANodeFitsIntoAHostNameOfLinux(t *testing.T) {
+func TestTheNameOfANodeFitsIntoALabelOfKubernetes(t *testing.T) {
 	const testID = "test-cluster-20261225-154fb868"
 
 	assert.Equal(t, "small-"+testID, clusterName("small", testID))
 	assert.Equal(t, "twenty-letter-name-"+testID, clusterName("twenty-letter-name", testID))
-	assert.Equal(t, "e-engine-kubernetes-"+testID, clusterName("forge-engine-kubernetes", testID))
+	assert.Equal(t, "engine-kubernetes-"+testID, clusterName("forge-engine-kubernetes", testID))
 
 	name := clusterName("project", "test-"+strings.Repeat("a", 60)+"-20261225-154fb868")
-	assert.Len(t, name+"-control-plane", 64)
+	assert.Len(t, name+"-control-plane", 63)
 	assert.True(t, strings.HasSuffix(name, "-20261225-154fb868"))
 }
