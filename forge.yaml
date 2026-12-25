@@ -143,7 +143,7 @@ build:
 
   - name: for-testing-purposes
     src: ./containers/for-testing-purposes/Containerfile
-    engine: forge://container-build
+    engine: forge://github.com/alexandremahdhaoui/forge-container/cmd/container-build
 
 test:
   - name: lint-tags
