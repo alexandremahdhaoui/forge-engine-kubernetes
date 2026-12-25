@@ -453,6 +453,6 @@ echo "Cleanup complete!"
 
 ## See Also
 
-- [testenv-architecture.md](./architecture/testenv-architecture.md) - Test environment architecture
-- [testing.md](./user/testing.md) - Forge test command reference
+- [testenv-architecture.md](https://github.com/alexandremahdhaoui/forge/blob/main/docs/architecture/testenv-architecture.md) - Test environment architecture
+- [testing.md](https://github.com/alexandremahdhaoui/forge/blob/main/docs/user/testing.md) - Forge test command reference
 - [MCP.md](../cmd/testenv-helm-install/MCP.md) - testenv-helm-install MCP documentation

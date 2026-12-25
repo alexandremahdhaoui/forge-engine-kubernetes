@@ -110,5 +110,5 @@ after it. There is no top-level `kindenv` key.
 
 ## See Also
 
-- [testenv MCP Server](../testenv/MCP.md)
+- [testenv MCP Server](https://github.com/alexandremahdhaoui/forge/blob/main/cmd/testenv/MCP.md)
 - [testenv-lcr MCP Server](../testenv-lcr/MCP.md)
