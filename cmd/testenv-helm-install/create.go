@@ -18,6 +18,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -160,6 +161,8 @@ func Delete(_ context.Context, input engineframework.DeleteInput, _ *Spec) error
 		return nil
 	}
 
+	refusals := []error{}
+
 	for i := chartCount - 1; i >= 0; i-- {
 		prefix := fmt.Sprintf("testenv-helm-install.chart.%d", i)
 		releaseName := input.Metadata[prefix+".releaseName"]
@@ -173,11 +176,11 @@ func Delete(_ context.Context, input engineframework.DeleteInput, _ *Spec) error
 		log.Printf("Uninstalling chart %d/%d: %s", chartCount-i, chartCount, releaseName)
 
 		if err := uninstallChart(releaseName, namespace, kubeconfigPath); err != nil {
-			log.Printf("Warning: failed to uninstall chart %s: %v", releaseName, err)
+			refusals = append(refusals, fmt.Errorf("uninstalling the chart %s: %w", releaseName, err))
 		}
 	}
 
-	return nil
+	return errors.Join(refusals...)
 }
 
 func findKubeconfig(tmpDir string, metadata map[string]string) (string, error) {
@@ -847,6 +850,7 @@ func uninstallChart(releaseName, namespace, kubeconfigPath string) error {
 	args := []string{
 		"uninstall",
 		releaseName,
+		"--ignore-not-found",
 		"--kubeconfig", kubeconfigPath,
 		"--timeout", "2m",
 	}

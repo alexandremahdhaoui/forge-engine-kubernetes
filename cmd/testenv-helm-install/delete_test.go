@@ -20,6 +20,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
@@ -59,5 +60,46 @@ func TestDeleteLeavesTheChartsToTheirClusterWhenTheKubeconfigIsGone(t *testing.T
 
 	if _, err := os.Stat(started); !os.IsNotExist(err) {
 		t.Error("helm started without a kubeconfig, so it can reach the cluster of the user")
+	}
+}
+
+func TestDeleteTriesEveryChartAndNamesTheOneThatStays(t *testing.T) {
+	programs := t.TempDir()
+	calls := filepath.Join(programs, "calls")
+	kubeconfig := filepath.Join(programs, "kubeconfig")
+
+	for path, content := range map[string]string{
+		kubeconfig:                      "",
+		filepath.Join(programs, "helm"): "#!/bin/sh\necho \"$@\" >> " + calls + "\ntest \"$2\" != stays\n",
+	} {
+		if err := os.WriteFile(path, []byte(content), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	t.Setenv("PATH", programs+string(os.PathListSeparator)+os.Getenv("PATH"))
+
+	err := Delete(context.Background(), engineframework.DeleteInput{
+		TestID: "test-integration-00000000-deadbeef",
+		Metadata: map[string]string{
+			"testenv-helm-install.chartCount":          "2",
+			"testenv-helm-install.chart.0.releaseName": "goes",
+			"testenv-helm-install.chart.1.releaseName": "stays",
+			"testenv-kind.kubeconfigPath":              kubeconfig,
+		},
+	}, &Spec{})
+	if err == nil || !strings.Contains(err.Error(), "uninstalling the chart stays") {
+		t.Fatalf("a chart that stays needs a failed delete with its name, got %v", err)
+	}
+
+	written, err := os.ReadFile(calls)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, call := range []string{"uninstall stays --ignore-not-found", "uninstall goes --ignore-not-found"} {
+		if !strings.Contains(string(written), call) {
+			t.Errorf("helm never got %q:\n%s", call, written)
+		}
 	}
 }
