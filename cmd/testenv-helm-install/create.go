@@ -156,10 +156,8 @@ func Delete(_ context.Context, input engineframework.DeleteInput, _ *Spec) error
 	}
 
 	if _, err := os.Stat(kubeconfigPath); os.IsNotExist(err) {
-		return fmt.Errorf(
-			"kubeconfig file does not exist at %s - cluster was deleted before helm uninstall (cleanup order bug)",
-			kubeconfigPath,
-		)
+		log.Printf("The kubeconfig %s is gone, so the charts end with the cluster of testenv-kind", kubeconfigPath)
+		return nil
 	}
 
 	for i := chartCount - 1; i >= 0; i-- {

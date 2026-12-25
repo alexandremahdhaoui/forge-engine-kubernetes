@@ -18,6 +18,7 @@ package main
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
 
 	"github.com/alexandremahdhaoui/forge/pkg/engineframework"
@@ -30,5 +31,19 @@ func TestDeleteSucceedsWhenNoChartWasEverInstalled(t *testing.T) {
 	}, &Spec{})
 	if err != nil {
 		t.Fatalf("expected delete to succeed when no chart is there, got %v", err)
+	}
+}
+
+func TestDeleteLeavesTheChartsToTheirClusterWhenTheKubeconfigIsGone(t *testing.T) {
+	err := Delete(context.Background(), engineframework.DeleteInput{
+		TestID: "test-integration-00000000-deadbeef",
+		Metadata: map[string]string{
+			"testenv-helm-install.chartCount":          "1",
+			"testenv-helm-install.chart.0.releaseName": "podinfo",
+			"testenv-kind.kubeconfigPath":              filepath.Join(t.TempDir(), "kubeconfig"),
+		},
+	}, &Spec{})
+	if err != nil {
+		t.Fatalf("expected delete to succeed, because the charts end with the cluster of testenv-kind, got %v", err)
 	}
 }
