@@ -199,11 +199,11 @@ func createRegistry(ctx context.Context, spec *Spec, run registryRun) (*enginefr
 		Metadata:         metadata,
 		ManagedResources: []string{caCrtPath, credentialPath},
 		Env: map[string]string{
-			"TESTENV_LCR_FQDN":      host,
-			"TESTENV_LCR_HOST":      registryName(run.Namespace),
-			"TESTENV_LCR_PORT":      port,
-			"TESTENV_LCR_NAMESPACE": run.Namespace,
-			"TESTENV_LCR_CA_CERT":   caCrtPath,
+			fqdnVariable:          host,
+			hostVariable:          registryName(run.Namespace),
+			portVariable:          port,
+			namespaceVariable:     run.Namespace,
+			caCertificateVariable: caCrtPath,
 		},
 	}, nil
 }
