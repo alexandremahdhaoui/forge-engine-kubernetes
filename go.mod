@@ -14,11 +14,11 @@
 
 module github.com/alexandremahdhaoui/forge-engine-kubernetes
 
-go 1.26.5
+go 1.27.5
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
-	github.com/alexandremahdhaoui/forge v0.59.1-0.20261225154702-1116436b73c6
+	github.com/alexandremahdhaoui/forge v0.62.1-0.20261226014602-08218549fd7e
 	github.com/aws/aws-sdk-go-v2 v1.45.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.2
 	github.com/aws/aws-sdk-go-v2/credentials v1.20.2
