@@ -1,7 +1,7 @@
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-github.com/alexandremahdhaoui/forge v0.63.1-0.20261226041934-bba570bd645b h1:IfEpRf5V+7rYN0xr2Ge4KvWBvyUhZdjlRjHYT4ombcE=
-github.com/alexandremahdhaoui/forge v0.63.1-0.20261226041934-bba570bd645b/go.mod h1:IXmIju/5mIKtetbGV9lEqTQZckncWgdoUF9s9sg3/Lo=
+github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050308-375597339f0f h1:lJ9psyj0Rnr8ACqKK6D+GQOPvUZ1LseCkyehzqUOYBk=
+github.com/alexandremahdhaoui/forge v0.63.1-0.20261226050308-375597339f0f/go.mod h1:IXmIju/5mIKtetbGV9lEqTQZckncWgdoUF9s9sg3/Lo=
 github.com/aws/aws-sdk-go-v2 v1.45.1 h1:iIoG3NaLhV6UZpPXyPXlDj2I9oS8tV/nMcMnITCC6Ks=
 github.com/aws/aws-sdk-go-v2 v1.45.1/go.mod h1:bttEH6JqnUL8LepvDVfdrds/fZ5bCIxzpe3abyUrhDU=
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.20 h1:GPRlPwz40I2B2VrBEASOA3Bi77NyeqejNLkifosX0rs=
