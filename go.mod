@@ -18,7 +18,7 @@ go 1.27.5
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0
-	github.com/alexandremahdhaoui/forge v0.62.1-0.20261226034114-a0cdc4817977
+	github.com/alexandremahdhaoui/forge v0.63.1-0.20261226041934-bba570bd645b
 	github.com/aws/aws-sdk-go-v2 v1.45.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.2
 	github.com/aws/aws-sdk-go-v2/credentials v1.20.2
