@@ -29,7 +29,7 @@ import (
 )
 
 const (
-	htpasswdImage = "docker.io/httpd:2"
+	htpasswdImage = "docker.io/library/httpd:2.4.72-alpine@sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34"
 	htpasswdFile  = "credential.htpasswd"
 
 	credentialSecretName = Name + "-credentials"

@@ -40,7 +40,7 @@ const (
 func installCertManager(ctx context.Context, kubeconfigPath, tmpDir string) error {
 	cmd := exec.CommandContext(ctx, "helm", "upgrade", "--install", "cert-manager", "cert-manager",
 		"--repo", "https://charts.jetstack.io",
-		"--version", "v1.15.1",
+		"--version", "v1.22.0",
 		"--kubeconfig", kubeconfigPath,
 		"--namespace", "cert-manager",
 		"--create-namespace",

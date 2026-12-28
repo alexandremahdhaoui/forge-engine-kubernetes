@@ -8,7 +8,7 @@ testenv-helm-install supports multiple chart source types (Git, OCI, HTTP, S3) a
 
 - Setting up test clusters with testenv-kind
 - Configuring local Git servers (optional, for offline testing)
-- Setting up local OCI registries (testenv-lcr or Docker registry:2)
+- Setting up local OCI registries (testenv-lcr or Docker registry:3.1.4)
 - Configuring MinIO for S3 testing
 - Running tests with appropriate environment variables
 
@@ -141,12 +141,12 @@ See [testenv-architecture.md](https://github.com/alexandremahdhaoui/forge/blob/m
 For external OCI registry testing:
 
 ```bash
-# Run Docker registry:2
+# Run Docker registry:3.1.4
 docker run -d \
   --name test-oci-registry \
   -p 5000:5000 \
   --restart=always \
-  registry:2
+  registry:3.1.4
 
 # Push a test chart
 helm package /path/to/chart
@@ -412,7 +412,7 @@ docker run -d --name minio-test -p 9000:9000 -p 9001:9001 \
   quay.io/minio/minio server /data --console-address ":9001"
 
 # Start OCI registry
-docker run -d --name test-oci-registry -p 5000:5000 registry:2
+docker run -d --name test-oci-registry -p 5000:5000 registry:3.1.4
 
 # Configure MinIO
 mc alias set local http://localhost:9000 minioadmin minioadmin

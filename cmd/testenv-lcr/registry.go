@@ -30,13 +30,13 @@ import (
 )
 
 const (
-	containerRegistryImage = "docker.io/registry:2"
+	containerRegistryImage = "docker.io/library/registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a"
 	containerRegistryPort  = 5000
 	registryReadyTimeout   = 5 * time.Minute
 
 	managedByLabel      = "app.kubernetes.io/managed-by"
 	configMapName       = Name + "-config"
-	configMountDir      = "/etc/docker/registry"
+	configMountDir      = "/etc/distribution"
 	configFile          = "config.yml"
 	storageDir          = "/var/lib/registry"
 	storageDirOnTheNode = "/var/lib/" + Name

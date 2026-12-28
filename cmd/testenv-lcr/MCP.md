@@ -70,7 +70,7 @@ Create local container registry in Kind cluster.
 1. Checks that each `local://` image exists before anything starts
 2. Creates the service of the registry and a random user name and password
 3. Installs cert-manager with Helm, which issues the certificate of the registry
-4. Deploys registry:2 with TLS and password
+4. Deploys registry:3.1.4 with TLS and password
 5. Tells containerd on each node the cluster address and the certificate authority of the registry
 6. Creates the pull secrets in the configured namespaces
 7. Pushes the images of `spec.images` through a port-forward on `127.0.0.1` that ends with the push
@@ -232,7 +232,7 @@ engines:
 
 ## Registry Details
 
-- **Image**: registry:2
+- **Image**: registry:3.1.4
 - **Port**: 5000, reachable only inside the cluster
 - **FQDN**: `testenv-lcr.testenv-lcr.svc.cluster.local:5000`
 - **Auth**: htpasswd (random user name and password)
